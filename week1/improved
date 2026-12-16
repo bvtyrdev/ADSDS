@@ -1,0 +1,8 @@
+def improved(a):
+    total = 0
+    for x in a:
+        total += abs(x - 10)
+    return total
+
+a = [8, 13, 10, 6]
+print(improved(a))
