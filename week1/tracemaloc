@@ -6,7 +6,7 @@ def improved(a):
         total += abs(x - 10)
     return total
 
-a = [8, 13, 10, 6]
+a = [8, 13, 10, 6] #[3, 10, 20]
 print(improved(a))
 
 def baseline(a):
@@ -14,7 +14,7 @@ def baseline(a):
     for x in a:
         deviations.append(abs(x - 10))
     return sum(deviations)
-a = [8, 13, 10, 6]
+a = [8, 13, 10, 6] #[5, 12, 20]
 print(baseline(a))
 
 def measure_memory(func, a):
