@@ -1,0 +1,7 @@
+def checker(original, a, b):
+    return a == sorted(original) and b == []
+
+A = [1, 2, 3]
+B = []
+
+print(checker([3, 2, 1], A, B))

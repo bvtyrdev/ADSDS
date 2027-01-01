@@ -1,0 +1,35 @@
+def linear_search(a, target):
+    checks = 0
+    for i in range(len(a)):
+        checks += 1
+        if a[i] == target:
+            return i, checks
+    return -1, checks
+
+def binary_search(a, target):
+    left, right = 0, len(a) - 1
+    checks = 0
+
+    while left <= right:
+        mid = (left + right) // 2
+        checks += 1
+
+        if a[mid] == target:
+            return mid, checks
+        elif a[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1, checks
+
+a = [2, 5, 8, 12, 16, 23, 38]
+
+for search in (linear_search, binary_search):
+    assert search(a, 16)[0] == 4
+    assert search(a, 9)[0] == -1
+    assert search([], 2) == (-1, 0)
+
+a = list(range(1, 101))
+for target in [100, 101]:
+    print(target, linear_search(a, target), binary_search(a, target))

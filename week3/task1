@@ -1,0 +1,20 @@
+def binary_search(a, target):
+    left, right = 0, len(a) - 1
+    checks = 0
+
+    while left <= right:
+        mid = (left + right) // 2
+        checks += 1
+
+        if a[mid] == target:
+            return mid, checks
+        elif a[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1, checks
+
+a = [2, 5, 8, 12, 16, 23, 38]
+target = 16
+print(binary_search(a, target))
